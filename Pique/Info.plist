@@ -98,7 +98,6 @@
 						<string>sty</string>
 						<string>cls</string>
 						<string>dtx</string>
-						<string>ins</string>
 						<string>bib</string>
 						<string>bibtex</string>
 						<string>bst</string>
@@ -106,14 +105,6 @@
 						<string>cbx</string>
 						<string>lbx</string>
 						<string>tikz</string>
-						<string>texi</string>
-						<string>texinfo</string>
-						<string>txi</string>
-						<string>ctx</string>
-						<string>mkii</string>
-						<string>mkiv</string>
-						<string>mkvi</string>
-						<string>mkxl</string>
 					</array>
 				</dict>
 			</dict>

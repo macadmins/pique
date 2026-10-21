@@ -26,8 +26,7 @@ enum FileFormat {
         case "js", "jsx", "ts", "tsx", "mjs", "cjs": self = .javascript
         case "md", "markdown", "adoc": self = .markdown
         case "tf", "tfvars", "hcl": self = .hcl
-        case "tex", "ltx", "latex", "sty", "cls", "dtx", "ins", "bib", "bibtex", "bst", "bbx",
-            "cbx", "lbx", "tikz", "texi", "texinfo", "txi", "ctx", "mkii", "mkiv", "mkvi", "mkxl":
+        case "tex", "ltx", "latex", "sty", "cls", "dtx", "bib", "bibtex", "bst", "bbx", "cbx", "lbx", "tikz":
             self = .tex
         default: return nil
         }
@@ -1278,7 +1277,8 @@ enum SyntaxHighlighter {
     private static func tokenizeTeX(_ src: String) -> [Token] {
         let regex = try! Regex(
             #"(?m)(%[^\n]*)"#  // 1: comment
-                + #"|(\\(?:begin|end)\s*\{)([^}\n]+)(\})"#  // 2-4: environment
+                // Stop malformed environments at commands or braces to avoid rescanning the line.
+                + #"|(\\(?:begin|end)\s*\{)([^\\{}\r\n]+)(\})"#  // 2-4: environment
                 + #"|(@[A-Za-z]+)(?=\s*[\{\(])"#  // 5: BibTeX entry type
                 + #"|^(\s*)([A-Za-z][\w-]*)(\s*=)"#  // 6-8: BibTeX field
                 + #"|(\\(?:[A-Za-z@]+(?:_[A-Za-z@]+)*(?::[A-Za-z]+)?|.))"#  // 9: command

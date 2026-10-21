@@ -88,11 +88,16 @@ final class FileFormatTests: XCTestCase {
 
     func testTeX() {
         let extensions = [
-            "tex", "ltx", "latex", "sty", "cls", "dtx", "ins", "bib", "bibtex", "bst", "bbx",
-            "cbx", "lbx", "tikz", "texi", "texinfo", "txi", "ctx", "mkii", "mkiv", "mkvi", "mkxl",
+            "tex", "ltx", "latex", "sty", "cls", "dtx", "bib", "bibtex", "bst", "bbx", "cbx", "lbx", "tikz",
         ]
         for ext in extensions {
             XCTAssertEqual(FileFormat(pathExtension: ext), .tex, "Expected .tex for .\(ext)")
+        }
+    }
+
+    func testAmbiguousAndNonLaTeXExtensionsAreNotClaimed() {
+        for ext in ["ins", "texi", "texinfo", "txi", "ctx", "mkii", "mkiv", "mkvi", "mkxl"] {
+            XCTAssertNil(FileFormat(pathExtension: ext), "Should not claim .\(ext) as LaTeX")
         }
     }
 

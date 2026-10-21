@@ -357,6 +357,32 @@ final class HighlightIntegrationTests: XCTestCase {
         XCTAssertTrue(html.contains(#"<span class="comment">% explanation</span>"#))
     }
 
+    func testTeXStarredEnvironments() {
+        let html = body(SyntaxHighlighter.highlight(#"\begin {align*}x\end{align*}"#, format: .tex))
+        XCTAssertTrue(html.contains(#"<span class="keyword">\begin {</span>"#))
+        XCTAssertTrue(html.contains(#"<span class="keyword">\end{</span>"#))
+        XCTAssertEqual(count(of: #"<span class="tag">align*</span>"#, in: html), 2)
+    }
+
+    func testTeXMalformedEnvironmentDoesNotConsumeCommandsOrBraces() {
+        for malformed in [#"\begin{broken"#, #"\end{broken"#, #"\begin{broken{tail}"#] {
+            let html = body(SyntaxHighlighter.highlight(malformed + #"\begin{document}"#, format: .tex))
+            XCTAssertEqual(count(of: #"class="tag""#, in: html), 1)
+            XCTAssertTrue(html.contains(#"<span class="tag">document</span>"#))
+        }
+    }
+
+    func testTeXRepeatedUnclosedEnvironmentsFinishPromptly() {
+        for command in [#"\begin"#, #"\end"#] {
+            let source = String(repeating: command + "{", count: 20_000)
+            let start = ContinuousClock.now
+            let html = body(SyntaxHighlighter.highlight(source, format: .tex))
+            XCTAssertLessThan(start.duration(to: .now), .seconds(5), "Unclosed environments must not rescan the line")
+            let expected = "<span class=\"keyword\">\(command)</span><span class=\"operator\">{</span>"
+            XCTAssertEqual(html, String(repeating: expected, count: 20_000))
+        }
+    }
+
     func testBibTeXEntryAndField() {
         let bib = "@article{pique,\n  title = \"Pique\"\n}"
         let html = body(SyntaxHighlighter.highlight(bib, format: .tex))
