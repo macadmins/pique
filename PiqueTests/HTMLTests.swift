@@ -96,4 +96,34 @@ final class HTMLTests: XCTestCase {
         XCTAssertEqual(MarkdownRenderer.stripFrontMatter(source), source)
         XCTAssertEqual(MarkdownRenderer.stripFrontMatter("---\ntitle: never closed"), "---\ntitle: never closed")
     }
+
+    // MARK: - Markdown URL safety
+
+    func testURLSchemeAllowlist() {
+        for url in ["https://x.org", "HTTP://x.org", "mailto:a@b.c", "docs/page.md", "#anchor", "a/b:c", "?q=a:b"] {
+            XCTAssertEqual(MarkdownRenderer.safeURL(url), url, url)
+        }
+        for url in ["javascript:x", "JavaScript:x", "vbscript:x", "data:text/html,x", "file:///etc/hosts",
+                    "java\tscript:x", " javascript:x", "java\u{0}script:x"] {
+            XCTAssertNil(MarkdownRenderer.safeURL(url), url.debugDescription)
+        }
+    }
+
+    func testRawHTMLHrefIsCheckedAfterDecodingReferences() {
+        for href in ["&#106;avascript:x", "&#x6A;avascript:x", "&#X6a;avascript:x", "javascript&colon;x",
+                     "java&Tab;script:x", "&#106avascript:x"] {
+            XCTAssertEqual(MarkdownRenderer.sanitize(#"<a href="\#(href)">y</a>"#), "<a>y</a>", href)
+        }
+    }
+
+    func testRawHTMLAttributesAreDecodedThenFullyEscaped() {
+        XCTAssertEqual(MarkdownRenderer.sanitize(#"<a href="a?b=1&amp;c=2">y</a>"#), #"<a href="a?b=1&amp;c=2">y</a>"#)
+        XCTAssertEqual(MarkdownRenderer.sanitize(#"<abbr title="&lt;x&gt; &unknown;">y</abbr>"#),
+                       #"<abbr title="&lt;x&gt; &amp;unknown;">y</abbr>"#)
+        XCTAssertEqual(MarkdownRenderer.sanitize(#"<img alt="A &amp; B">"#), #"<span class="img">A &amp; B</span>"#)
+    }
+
+    func testMarkdownLinkWithControlCharacterInScheme() {
+        XCTAssertFalse(md("[x](<java\tscript:alert(1)>)").contains("<a "))
+    }
 }

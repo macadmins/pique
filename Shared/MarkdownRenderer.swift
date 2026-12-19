@@ -308,11 +308,44 @@ struct MarkdownRenderer: MarkupWalker {
         }
     }
 
-    /// Returns the URL unless its scheme can run script.
+    /// URL schemes a link may use. Relative links (no scheme) are always allowed.
+    static let allowedURLSchemes: Set<String> = ["http", "https", "mailto"]
+
+    /// Returns the URL if it is relative or uses an allowed scheme, otherwise nil.
+    /// Like a browser, it ignores ASCII control characters and spaces when reading the
+    /// scheme, so `java\tscript:` counts as `javascript:`. Pass raw HTML attribute values
+    /// through `decodeCharacterReferences` first.
     static func safeURL(_ url: String) -> String? {
-        let lowered = url.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
-        let blocked = ["javascript:", "vbscript:", "data:"]
-        return blocked.contains(where: lowered.hasPrefix) ? nil : url
+        let scalars = url.unicodeScalars.filter { $0.value > 0x20 && $0.value != 0x7F }
+        let cleaned = String(String.UnicodeScalarView(scalars))
+        guard let colon = cleaned.firstIndex(of: ":") else { return url }
+        let scheme = cleaned[..<colon]
+        // A ":" after a path, query or fragment character doesn't end a scheme: "a/b:c" is relative.
+        if scheme.contains(where: { "/?#".contains($0) }) { return url }
+        return allowedURLSchemes.contains(scheme.lowercased()) ? url : nil
+    }
+
+    /// Decodes the character references in a raw HTML attribute value (`&#106;`, `&#x6A;`,
+    /// `&colon;` …), so a value is checked as AppKit will read it. Unknown named references
+    /// are left as they are; they are escaped on output, so AppKit shows them literally.
+    static func decodeCharacterReferences(_ value: String) -> String {
+        guard value.contains("&") else { return value }
+        let named: [String: String] = [
+            "amp": "&", "lt": "<", "gt": ">", "quot": "\"", "apos": "'", "nbsp": "\u{A0}",
+            "colon": ":", "Tab": "\t", "NewLine": "\n",
+        ]
+        let reference = try! Regex(#"&(#[0-9]{1,7}|#[xX][0-9a-fA-F]{1,6}|[A-Za-z]{2,8});?"#)
+        return value.replacing(reference) { match -> String in
+            let whole = String(match.output[0].substring ?? "")
+            guard let body = match.output[1].substring else { return whole }
+            if body.hasPrefix("#") {
+                let isHex = body.dropFirst().first.map { $0 == "x" || $0 == "X" } ?? false
+                let digits = body.dropFirst(isHex ? 2 : 1)
+                let scalar = UInt32(digits, radix: isHex ? 16 : 10).flatMap(Unicode.Scalar.init)
+                return String(Character(scalar ?? "\u{FFFD}"))
+            }
+            return named[String(body)] ?? whole
+        }
     }
 
     /// Removes a leading YAML front matter block (`---` … `---` or `...`), as used by
@@ -372,7 +405,7 @@ struct MarkdownRenderer: MarkupWalker {
         for (key, value) in attributeValues(attributes).sorted(by: { $0.key < $1.key })
         where allowedAttributes.contains(key) {
             if key == "href", safeURL(value) == nil { continue }
-            kept += " \(key)=\"\(escapeAttributeValue(value))\""
+            kept += " \(key)=\"\(escape(value))\""
         }
         return "<\(name)\(kept)>"
     }
@@ -385,7 +418,7 @@ struct MarkdownRenderer: MarkupWalker {
             guard let key = match.output[1].substring?.lowercased() else { continue }
             let value = match.output[2].substring ?? match.output[3].substring
                 ?? match.output[4].substring ?? ""
-            values[key] = String(value)
+            values[key] = decodeCharacterReferences(String(value))
         }
         return values
     }
@@ -394,12 +427,6 @@ struct MarkdownRenderer: MarkupWalker {
     /// can't be allowed to start markup.
     private static func escapeTextOutsideTags(_ text: Substring) -> String {
         text.replacingOccurrences(of: "<", with: "&lt;").replacingOccurrences(of: ">", with: "&gt;")
-    }
-
-    private static func escapeAttributeValue(_ value: String) -> String {
-        value.replacingOccurrences(of: "\"", with: "&quot;")
-            .replacingOccurrences(of: "<", with: "&lt;")
-            .replacingOccurrences(of: ">", with: "&gt;")
     }
 }
 
