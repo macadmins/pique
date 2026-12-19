@@ -183,6 +183,126 @@
 					</array>
 				</dict>
 			</dict>
+			<dict>
+				<key>UTTypeIdentifier</key>
+				<string>public.toml</string>
+				<key>UTTypeDescription</key>
+				<string>TOML Document</string>
+				<key>UTTypeConformsTo</key>
+				<array>
+					<string>public.plain-text</string>
+				</array>
+				<key>UTTypeTagSpecification</key>
+				<dict>
+					<key>public.filename-extension</key>
+					<array>
+						<string>toml</string>
+					</array>
+				</dict>
+			</dict>
+			<dict>
+				<key>UTTypeIdentifier</key>
+				<string>io.macadmins.pique.lock</string>
+				<key>UTTypeDescription</key>
+				<string>Lock File</string>
+				<key>UTTypeConformsTo</key>
+				<array>
+					<string>public.plain-text</string>
+				</array>
+				<key>UTTypeTagSpecification</key>
+				<dict>
+					<key>public.filename-extension</key>
+					<array>
+						<string>lock</string>
+					</array>
+				</dict>
+			</dict>
+			<dict>
+				<key>UTTypeIdentifier</key>
+				<string>io.macadmins.pique.rc</string>
+				<key>UTTypeDescription</key>
+				<string>Run Commands File</string>
+				<key>UTTypeConformsTo</key>
+				<array>
+					<string>public.plain-text</string>
+				</array>
+				<key>UTTypeTagSpecification</key>
+				<dict>
+					<key>public.filename-extension</key>
+					<array>
+						<string>rc</string>
+					</array>
+				</dict>
+			</dict>
+			<dict>
+				<key>UTTypeIdentifier</key>
+				<string>io.macadmins.pique.shell-script</string>
+				<key>UTTypeDescription</key>
+				<string>Shell Script</string>
+				<key>UTTypeConformsTo</key>
+				<array>
+					<string>public.shell-script</string>
+				</array>
+				<key>UTTypeTagSpecification</key>
+				<dict>
+					<key>public.filename-extension</key>
+					<array>
+						<string>dash</string>
+					</array>
+				</dict>
+			</dict>
+			<dict>
+				<key>UTTypeIdentifier</key>
+				<string>io.macadmins.pique.python-script</string>
+				<key>UTTypeDescription</key>
+				<string>Python Source</string>
+				<key>UTTypeConformsTo</key>
+				<array>
+					<string>public.python-script</string>
+				</array>
+				<key>UTTypeTagSpecification</key>
+				<dict>
+					<key>public.filename-extension</key>
+					<array>
+						<string>pyw</string>
+						<string>pyi</string>
+					</array>
+				</dict>
+			</dict>
+			<dict>
+				<key>UTTypeIdentifier</key>
+				<string>io.macadmins.pique.javascript</string>
+				<key>UTTypeDescription</key>
+				<string>JavaScript Source</string>
+				<key>UTTypeConformsTo</key>
+				<array>
+					<string>com.netscape.javascript-source</string>
+				</array>
+				<key>UTTypeTagSpecification</key>
+				<dict>
+					<key>public.filename-extension</key>
+					<array>
+						<string>cjs</string>
+					</array>
+				</dict>
+			</dict>
+			<dict>
+				<key>UTTypeIdentifier</key>
+				<string>io.macadmins.pique.gemspec</string>
+				<key>UTTypeDescription</key>
+				<string>Ruby Gem Specification</string>
+				<key>UTTypeConformsTo</key>
+				<array>
+					<string>public.ruby-script</string>
+				</array>
+				<key>UTTypeTagSpecification</key>
+				<dict>
+					<key>public.filename-extension</key>
+					<array>
+						<string>gemspec</string>
+					</array>
+				</dict>
+			</dict>
 		</array>
 		<key>NSExtension</key>
 		<dict>
@@ -221,6 +341,18 @@
 					<string>io.macadmins.pique.env</string>
 					<string>io.macadmins.pique.conf</string>
 					<string>com.coderunnerapp.config-file</string>
+					<string>io.macadmins.pique.lock</string>
+					<string>io.macadmins.pique.rc</string>
+					<string>io.macadmins.pique.shell-script</string>
+					<string>io.macadmins.pique.python-script</string>
+					<string>io.macadmins.pique.javascript</string>
+					<string>io.macadmins.pique.gemspec</string>
+					<string>org.asciidoc</string>
+					<string>public.typescript</string>
+					<string>public.jsx-source</string>
+					<string>public.ndjson</string>
+					<string>public.bash-script</string>
+					<string>public.ksh-script</string>
 					<string>public.data</string>
 				</array>
 				<key>QLFileExtensions</key>
@@ -265,6 +397,10 @@
 					<string>env</string>
 					<string>example</string>
 					<string>conf</string>
+					<string>ksh</string>
+					<string>dash</string>
+					<string>cjs</string>
+					<string>gemspec</string>
 				</array>
 				<key>QLPreviewWidth</key>
 				<real>1024</real>

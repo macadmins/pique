@@ -30,6 +30,7 @@
 		A400000000000005 /* HTMLTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D300000000000005 /* HTMLTests.swift */; };
 		A400000000000006 /* HighlightIntegrationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D300000000000006 /* HighlightIntegrationTests.swift */; };
 		A400000000000007 /* MarkdownTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D300000000000007 /* MarkdownTests.swift */; };
+		A400000000000008 /* QuickLookTypeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D300000000000008 /* QuickLookTypeTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -89,6 +90,7 @@
 		D300000000000005 /* HTMLTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HTMLTests.swift; sourceTree = "<group>"; };
 		D300000000000006 /* HighlightIntegrationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HighlightIntegrationTests.swift; sourceTree = "<group>"; };
 		D300000000000007 /* MarkdownTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MarkdownTests.swift; sourceTree = "<group>"; };
+		D300000000000008 /* QuickLookTypeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuickLookTypeTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -185,6 +187,7 @@
 				D300000000000005 /* HTMLTests.swift */,
 				D300000000000006 /* HighlightIntegrationTests.swift */,
 				D300000000000007 /* MarkdownTests.swift */,
+				D300000000000008 /* QuickLookTypeTests.swift */,
 			);
 			path = PiqueTests;
 			sourceTree = "<group>";
@@ -360,6 +363,7 @@
 				A400000000000005 /* HTMLTests.swift in Sources */,
 				A400000000000006 /* HighlightIntegrationTests.swift in Sources */,
 				A400000000000007 /* MarkdownTests.swift in Sources */,
+				A400000000000008 /* QuickLookTypeTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
