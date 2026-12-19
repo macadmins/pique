@@ -1301,107 +1301,33 @@ enum SyntaxHighlighter {
         let border = dark ? "#38383a" : "#e2e8f0"
         let link = dark ? "#0a84ff" : "#2563eb"
 
-        var html = ""
-        let lines = source.components(separatedBy: "\n")
-        var inCodeBlock = false
-        var codeBuffer = ""
-
-        for line in lines {
-            if line.hasPrefix("```") {
-                if inCodeBlock {
-                    html +=
-                        "<pre style=\"background:\(codeBg); padding:12px 16px; border-radius:6px; overflow-x:auto; font:12px/1.6 Menlo,monospace;\">\(escapeHTML(codeBuffer))</pre>"
-                    codeBuffer = ""
-                    inCodeBlock = false
-                } else {
-                    inCodeBlock = true
-                }
-                continue
-            }
-            if inCodeBlock {
-                codeBuffer += (codeBuffer.isEmpty ? "" : "\n") + line
-                continue
-            }
-
-            let trimmed = line.trimmingCharacters(in: .whitespaces)
-            if trimmed.isEmpty {
-                html += "<br>"
-            } else if trimmed.hasPrefix("# ") {
-                html +=
-                    "<h1 style=\"font-size:28px; margin:24px 0 8px 0; border-bottom:1px solid \(border); padding-bottom:8px;\">\(inlineMarkdown(escapeHTML(String(trimmed.dropFirst(2)))))</h1>"
-            } else if trimmed.hasPrefix("## ") {
-                html +=
-                    "<h2 style=\"font-size:22px; margin:20px 0 6px 0; border-bottom:1px solid \(border); padding-bottom:6px;\">\(inlineMarkdown(escapeHTML(String(trimmed.dropFirst(3)))))</h2>"
-            } else if trimmed.hasPrefix("### ") {
-                html +=
-                    "<h3 style=\"font-size:18px; margin:16px 0 4px 0;\">\(inlineMarkdown(escapeHTML(String(trimmed.dropFirst(4)))))</h3>"
-            } else if trimmed.hasPrefix("#### ") {
-                html +=
-                    "<h4 style=\"font-size:15px; margin:12px 0 4px 0; color:\(muted);\">\(inlineMarkdown(escapeHTML(String(trimmed.dropFirst(5)))))</h4>"
-            } else if trimmed.hasPrefix("##### ") {
-                html +=
-                    "<h5 style=\"font-size:12px; margin:10px 0 4px 0; color:\(muted);\">\(inlineMarkdown(escapeHTML(String(trimmed.dropFirst(6)))))</h5>"
-            } else if trimmed.hasPrefix("###### ") {
-                html +=
-                    "<h6 style=\"font-size:10px; margin:8px 0 4px 0; color:\(muted);\">\(inlineMarkdown(escapeHTML(String(trimmed.dropFirst(7)))))</h6>"
-            } else if trimmed.hasPrefix("- ") || trimmed.hasPrefix("* ") {
-                html +=
-                    "<p style=\"margin:2px 0 2px 20px;\">&bull; \(inlineMarkdown(escapeHTML(String(trimmed.dropFirst(2)))))</p>"
-            } else if trimmed.hasPrefix("> ") {
-                html +=
-                    "<blockquote style=\"margin:8px 0; padding:4px 16px; border-left:3px solid \(accent); color:\(muted);\">\(inlineMarkdown(escapeHTML(String(trimmed.dropFirst(2)))))</blockquote>"
-            } else if trimmed.hasPrefix("---") || trimmed.hasPrefix("***")
-                || trimmed.hasPrefix("___")
-            {
-                html += "<hr style=\"border:none; border-top:1px solid \(border); margin:16px 0;\">"
-            } else if trimmed.range(of: #"^\d+\.\s"#, options: .regularExpression) != nil {
-                let content = trimmed.replacingOccurrences(
-                    of: #"^\d+\.\s"#, with: "", options: .regularExpression)
-                html +=
-                    "<p style=\"margin:2px 0 2px 20px;\">\(inlineMarkdown(escapeHTML(content)))</p>"
-            } else {
-                html += "<p style=\"margin:4px 0;\">\(inlineMarkdown(escapeHTML(trimmed)))</p>"
-            }
-        }
-
-        if inCodeBlock {
-            html +=
-                "<pre style=\"background:\(codeBg); padding:12px 16px; border-radius:6px; font:12px/1.6 Menlo,monospace;\">\(escapeHTML(codeBuffer))</pre>"
-        }
-
         return """
             <!DOCTYPE html>
             <html><head><meta charset="utf-8">
             <style>
             body { font: 14px/1.7 -apple-system, Helvetica, sans-serif; margin: 0; padding: 20px 24px; background: \(bg); color: \(fg); }
-            code { background: \(codeBg); padding: 2px 5px; border-radius: 3px; font: 12px Menlo, monospace; }
+            h1 { font-size: 28px; margin: 24px 0 8px 0; border-bottom: 1px solid \(border); padding-bottom: 8px; }
+            h2 { font-size: 22px; margin: 20px 0 6px 0; border-bottom: 1px solid \(border); padding-bottom: 6px; }
+            h3 { font-size: 18px; margin: 16px 0 4px 0; }
+            h4 { font-size: 15px; margin: 12px 0 4px 0; color: \(muted); }
+            h5 { font-size: 12px; margin: 10px 0 4px 0; color: \(muted); }
+            h6 { font-size: 10px; margin: 8px 0 4px 0; color: \(muted); }
+            p { margin: 4px 0 8px 0; }
+            ul, ol { margin: 4px 0 8px 0; padding-left: 24px; }
+            blockquote { margin: 8px 0; padding: 4px 16px; border-left: 3px solid \(accent); color: \(muted); }
+            hr { border: none; border-top: 1px solid \(border); margin: 16px 0; }
+            code { background: \(codeBg); padding: 2px 5px; border-radius: 3px; font: 12px ui-monospace, "SF Mono", Menlo, monospace; }
+            pre { background: \(codeBg); padding: 12px 16px; border-radius: 6px; font: 12px/1.6 ui-monospace, "SF Mono", Menlo, monospace; white-space: pre-wrap; }
+            pre code { background: none; padding: 0; }
+            table { border-collapse: collapse; margin: 8px 0; }
+            th, td { border: 1px solid \(border); padding: 4px 10px; }
+            th { background: \(codeBg); font-weight: 600; }
             a { color: \(link); text-decoration: none; }
+            \(MarkdownRenderer.alertCSS(dark: dark))
+            .img { color: \(muted); font-style: italic; }
             </style></head>
-            <body>\(html)</body></html>
+            <body>\(MarkdownRenderer.render(source))</body></html>
             """
-    }
-
-    /// Process inline markdown: **bold**, *italic*, `code`, [links](url)
-    static func inlineMarkdown(_ text: String) -> String {
-        var result = text
-        // Bold
-        result = result.replacingOccurrences(
-            of: #"\*\*(.+?)\*\*"#, with: "<strong>$1</strong>", options: .regularExpression)
-        result = result.replacingOccurrences(
-            of: #"__(.+?)__"#, with: "<strong>$1</strong>", options: .regularExpression)
-        // Italic
-        result = result.replacingOccurrences(
-            of: #"\*(.+?)\*"#, with: "<em>$1</em>", options: .regularExpression)
-        result = result.replacingOccurrences(
-            of: #"_(.+?)_"#, with: "<em>$1</em>", options: .regularExpression)
-        // Code
-        result = result.replacingOccurrences(
-            of: #"`([^`]+)`"#, with: "<code>$1</code>", options: .regularExpression)
-        // Links
-        result = result.replacingOccurrences(
-            of: #"\[([^\]]+)\]\(([^)]+)\)"#, with: "<a href=\"$2\">$1</a>",
-            options: .regularExpression)
-        return result
     }
 
     // MARK: - Ruby Tokenizer

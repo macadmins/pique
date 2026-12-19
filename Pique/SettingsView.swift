@@ -29,6 +29,7 @@ struct SettingsView: View {
     @State private var showFinalNewline: Bool = false
     @State private var fontScale: Double = 1
     @State private var codeFontFamily: String = ""
+    @State private var tableColumnLayout: TableColumnLayout = .fitContent
     private let fontScales: [Double] = [0.85, 1, 1.15, 1.3, 1.5, 2]
     private let codeFonts = ["", "SF Mono", "Menlo", "Monaco", "Courier New"]
     @Environment(\.dismiss) private var dismiss
@@ -74,6 +75,14 @@ struct SettingsView: View {
                     .onChange(of: codeFontFamily) {
                         AppearanceSettings.codeFontFamily = codeFontFamily
                     }
+                    Picker("Markdown Tables", selection: $tableColumnLayout) {
+                        ForEach(TableColumnLayout.allCases, id: \.self) { layout in
+                            Text(layout.label).tag(layout)
+                        }
+                    }
+                    .onChange(of: tableColumnLayout) {
+                        AppearanceSettings.tableColumnLayout = tableColumnLayout
+                    }
                 }
 
                 Section("Per-Format Appearance") {
@@ -114,6 +123,7 @@ struct SettingsView: View {
         showFinalNewline = AppearanceSettings.showFinalNewline
         fontScale = AppearanceSettings.fontScale
         codeFontFamily = AppearanceSettings.codeFontFamily
+        tableColumnLayout = AppearanceSettings.tableColumnLayout
     }
 }
 

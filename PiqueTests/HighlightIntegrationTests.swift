@@ -222,9 +222,7 @@ final class HighlightIntegrationTests: XCTestCase {
         XCTAssertTrue(html.contains("Second"))
         XCTAssertTrue(html.contains("<h3"), "Should render h3 for ###")
         XCTAssertTrue(html.contains("Third"))
-        // Ordered list items are rendered as <p> tags (not <ol>), verify content is present
-        XCTAssertTrue(html.contains("first"), "Should render ordered list item content")
-        XCTAssertTrue(html.contains("second"), "Should render ordered list item content")
+        XCTAssertTrue(html.contains("<ol>\n<li>first</li>\n<li>second</li>\n</ol>"), "Should render a real ordered list")
     }
 
     func testMarkdownH1toH6Titles() {
