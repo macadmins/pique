@@ -14,10 +14,14 @@
 		A100000000000007 /* FileReader.swift in Sources */ = {isa = PBXBuildFile; fileRef = D100000000000009 /* FileReader.swift */; };
 		A10000000000000B /* AppearanceSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = D10000000000000A /* AppearanceSettings.swift */; };
 		A10000000000000C /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D10000000000000B /* SettingsView.swift */; };
+		A10000000000000D /* MarkdownRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = D10000000000000E /* MarkdownRenderer.swift */; };
+		A10000000000000E /* Markdown in Frameworks */ = {isa = PBXBuildFile; productRef = K200000000000001 /* Markdown */; };
 		A200000000000004 /* PreviewProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = D100000000000005 /* PreviewProvider.swift */; };
 		A200000000000006 /* SyntaxHighlighter.swift in Sources */ = {isa = PBXBuildFile; fileRef = D100000000000008 /* SyntaxHighlighter.swift */; };
 		A200000000000008 /* FileReader.swift in Sources */ = {isa = PBXBuildFile; fileRef = D100000000000009 /* FileReader.swift */; };
 		A20000000000000B /* AppearanceSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = D10000000000000A /* AppearanceSettings.swift */; };
+		A20000000000000C /* MarkdownRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = D10000000000000E /* MarkdownRenderer.swift */; };
+		A20000000000000D /* Markdown in Frameworks */ = {isa = PBXBuildFile; productRef = K200000000000002 /* Markdown */; };
 		A300000000000001 /* PiquePreview.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = D200000000000002 /* PiquePreview.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		A400000000000001 /* FileFormatTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D300000000000001 /* FileFormatTests.swift */; };
 		A400000000000002 /* FileReaderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D300000000000002 /* FileReaderTests.swift */; };
@@ -25,6 +29,7 @@
 		A400000000000004 /* FormattingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D300000000000004 /* FormattingTests.swift */; };
 		A400000000000005 /* HTMLTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D300000000000005 /* HTMLTests.swift */; };
 		A400000000000006 /* HighlightIntegrationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D300000000000006 /* HighlightIntegrationTests.swift */; };
+		A400000000000007 /* MarkdownTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D300000000000007 /* MarkdownTests.swift */; };
 		A400000000000008 /* QuickLookTypeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D300000000000008 /* QuickLookTypeTests.swift */; };
 /* End PBXBuildFile section */
 
@@ -69,6 +74,7 @@
 		D100000000000006 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		D100000000000007 /* PiquePreview.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = PiquePreview.entitlements; sourceTree = "<group>"; };
 		D100000000000008 /* SyntaxHighlighter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyntaxHighlighter.swift; sourceTree = "<group>"; };
+		D10000000000000E /* MarkdownRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MarkdownRenderer.swift; sourceTree = "<group>"; };
 		D100000000000009 /* FileReader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileReader.swift; sourceTree = "<group>"; };
 		D10000000000000A /* AppearanceSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppearanceSettings.swift; sourceTree = "<group>"; };
 		D10000000000000B /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
@@ -83,6 +89,7 @@
 		D300000000000004 /* FormattingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FormattingTests.swift; sourceTree = "<group>"; };
 		D300000000000005 /* HTMLTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HTMLTests.swift; sourceTree = "<group>"; };
 		D300000000000006 /* HighlightIntegrationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HighlightIntegrationTests.swift; sourceTree = "<group>"; };
+		D300000000000007 /* MarkdownTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MarkdownTests.swift; sourceTree = "<group>"; };
 		D300000000000008 /* QuickLookTypeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuickLookTypeTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -91,6 +98,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A10000000000000E /* Markdown in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -98,6 +106,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A20000000000000D /* Markdown in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -151,6 +160,7 @@
 			isa = PBXGroup;
 			children = (
 				D100000000000008 /* SyntaxHighlighter.swift */,
+				D10000000000000E /* MarkdownRenderer.swift */,
 				D100000000000009 /* FileReader.swift */,
 				D10000000000000A /* AppearanceSettings.swift */,
 			);
@@ -176,6 +186,7 @@
 				D300000000000004 /* FormattingTests.swift */,
 				D300000000000005 /* HTMLTests.swift */,
 				D300000000000006 /* HighlightIntegrationTests.swift */,
+				D300000000000007 /* MarkdownTests.swift */,
 				D300000000000008 /* QuickLookTypeTests.swift */,
 			);
 			path = PiqueTests;
@@ -199,6 +210,9 @@
 				C200000000000001 /* PBXTargetDependency */,
 			);
 			name = Pique;
+			packageProductDependencies = (
+				K200000000000001 /* Markdown */,
+			);
 			productName = Pique;
 			productReference = D200000000000001 /* Pique.app */;
 			productType = "com.apple.product-type.application";
@@ -216,6 +230,9 @@
 			dependencies = (
 			);
 			name = PiquePreview;
+			packageProductDependencies = (
+				K200000000000002 /* Markdown */,
+			);
 			productName = PiquePreview;
 			productReference = D200000000000002 /* PiquePreview.appex */;
 			productType = "com.apple.product-type.app-extension";
@@ -269,6 +286,9 @@
 				Base,
 			);
 			mainGroup = G000000000000001;
+			packageReferences = (
+				K100000000000001 /* XCRemoteSwiftPackageReference "swift-markdown" */,
+			);
 			productRefGroup = G000000000000005 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
@@ -314,6 +334,7 @@
 				A100000000000002 /* ContentView.swift in Sources */,
 				A10000000000000C /* SettingsView.swift in Sources */,
 				A100000000000005 /* SyntaxHighlighter.swift in Sources */,
+				A10000000000000D /* MarkdownRenderer.swift in Sources */,
 				A100000000000007 /* FileReader.swift in Sources */,
 				A10000000000000B /* AppearanceSettings.swift in Sources */,
 			);
@@ -325,6 +346,7 @@
 			files = (
 				A200000000000004 /* PreviewProvider.swift in Sources */,
 				A200000000000006 /* SyntaxHighlighter.swift in Sources */,
+				A20000000000000C /* MarkdownRenderer.swift in Sources */,
 				A200000000000008 /* FileReader.swift in Sources */,
 				A20000000000000B /* AppearanceSettings.swift in Sources */,
 			);
@@ -340,6 +362,7 @@
 				A400000000000004 /* FormattingTests.swift in Sources */,
 				A400000000000005 /* HTMLTests.swift in Sources */,
 				A400000000000006 /* HighlightIntegrationTests.swift in Sources */,
+				A400000000000007 /* MarkdownTests.swift in Sources */,
 				A400000000000008 /* QuickLookTypeTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -706,6 +729,30 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		K100000000000001 /* XCRemoteSwiftPackageReference "swift-markdown" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/swiftlang/swift-markdown.git";
+			requirement = {
+				kind = exactVersion;
+				version = 0.9.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		K200000000000001 /* Markdown */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = K100000000000001 /* XCRemoteSwiftPackageReference "swift-markdown" */;
+			productName = Markdown;
+		};
+		K200000000000002 /* Markdown */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = K100000000000001 /* XCRemoteSwiftPackageReference "swift-markdown" */;
+			productName = Markdown;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = E000000000000001 /* Project object */;
 }

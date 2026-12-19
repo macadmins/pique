@@ -1,0 +1,60 @@
+name: CodeQL
+
+# Advanced setup in place of CodeQL default setup. Default setup's Swift autobuild runs
+# `xcodebuild -target Pique`, and in a target build each Xcode project writes to its own
+# build folder, so the extension can't find the swift-markdown package's module
+# ("no such module 'Markdown'"). Building the shared scheme, as the release script does,
+# puts every product in one folder.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: "27 4 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  analyze:
+    name: Analyze (${{ matrix.language }})
+    runs-on: ${{ matrix.runner }}
+    permissions:
+      actions: read
+      contents: read
+      packages: read
+      security-events: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - language: actions
+            build-mode: none
+            runner: ubuntu-latest
+          - language: swift
+            build-mode: manual
+            runner: macos-26
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: github/codeql-action/init@v4
+        with:
+          languages: ${{ matrix.language }}
+          build-mode: ${{ matrix.build-mode }}
+
+      - name: Build Pique
+        if: matrix.build-mode == 'manual'
+        run: |
+          xcodebuild build \
+            -project Pique.xcodeproj \
+            -scheme Pique \
+            -destination 'platform=macOS' \
+            CODE_SIGNING_ALLOWED=NO \
+            COMPILATION_CACHE_ENABLE_CACHING=NO \
+            SWIFT_ENABLE_COMPILE_CACHE=NO
+
+      - uses: github/codeql-action/analyze@v4
+        with:
+          category: "/language:${{ matrix.language }}"

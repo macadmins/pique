@@ -20,6 +20,19 @@ enum AppearanceOverride: String, CaseIterable {
     }
 }
 
+/// How the columns of a Markdown table share the preview's width.
+enum TableColumnLayout: String, CaseIterable {
+    case fitContent   // as on GitHub: columns get the width their text needs; long text wraps (default)
+    case equalWidths  // every column gets the same share of the window
+
+    var label: String {
+        switch self {
+        case .fitContent:  return "Fit Content (GitHub)"
+        case .equalWidths: return "Equal Widths"
+        }
+    }
+}
+
 enum AppearanceSettings {
     static let appGroupID = "group.io.macadmins.pique.apps"
     private static let key = "appearanceOverrides"
@@ -27,6 +40,7 @@ enum AppearanceSettings {
     private static let finalNewlineKey = "showFinalNewline"
     private static let fontScaleKey = "fontScale"
     private static let codeFontKey = "codeFontFamily"
+    private static let tableLayoutKey = "markdownTableColumnLayout"
 
     private static var defaults: UserDefaults {
         UserDefaults(suiteName: appGroupID) ?? .standard
@@ -54,6 +68,12 @@ enum AppearanceSettings {
     static var codeFontFamily: String {
         get { defaults.string(forKey: codeFontKey) ?? "" }
         set { defaults.set(newValue, forKey: codeFontKey) }
+    }
+
+    /// How Markdown table columns share the window width.
+    static var tableColumnLayout: TableColumnLayout {
+        get { defaults.string(forKey: tableLayoutKey).flatMap(TableColumnLayout.init(rawValue:)) ?? .fitContent }
+        set { defaults.set(newValue.rawValue, forKey: tableLayoutKey) }
     }
 
     /// Applies the text size and code font settings to a converted preview, after HTML

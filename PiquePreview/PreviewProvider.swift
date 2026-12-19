@@ -31,6 +31,17 @@ class PreviewProvider: NSViewController, QLPreviewingController {
         view = scrollView
     }
 
+    /// The width the text view lays text out in, falling back to a typical Quick Look
+    /// width when the view hasn't been sized yet.
+    private func textWidth() -> CGFloat {
+        guard let scrollView = view as? NSScrollView,
+              let textView = scrollView.documentView as? NSTextView
+        else { return 800 }
+        let visible = scrollView.contentSize.width
+        let insets = 2 * (textView.textContainerInset.width + (textView.textContainer?.lineFragmentPadding ?? 0))
+        return (visible > 200 ? visible : 800) - insets
+    }
+
     func preparePreviewOfFile(at url: URL, completionHandler handler: @escaping (Error?) -> Void) {
         do {
             let ext = FileFormat.effectiveExtension(of: url)
@@ -118,6 +129,13 @@ class PreviewProvider: NSViewController, QLPreviewingController {
                 scale: AppearanceSettings.fontScale,
                 codeFamily: AppearanceSettings.codeFontFamily
             )
+            if format == .markdown {
+                MarkdownRenderer.fitTableColumns(
+                    in: attrString,
+                    available: textWidth(),
+                    layout: AppearanceSettings.tableColumnLayout
+                )
+            }
 
             // When line numbers are on, apply a headIndent to every paragraph so
             // that wrapped lines start at the code column, not at the left margin.
